@@ -1,0 +1,43 @@
+<!-- 
+    if normaly api fetch link was not run than do this
+    fetch(`https://corsproxy.io/?https://your-api-url.com`);
+-->
+
+<!-- 
+    https://free-apis.github.io/#/browse
+-->
+
+
+<!-- 
+To create own url-- >
+baseURL ? parameter1=value1 & parameter2=value2
+ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p class="para"></p>
+    <button class="btn">Click me</button>
+</body>
+<script>
+    let para=document.querySelector(".para");
+    let btn = document.querySelector(".btn");
+    // let url = fetch(`https://dogapi.dog/api/v2/breeds`);
+    // console.log(url);
+    
+    let getBreed = async()=>{
+    let url = await fetch(`https://dogapi.dog/api/v2/breeds`);
+    console.log(url);
+    let data = await url.json();
+    para.innerHTML = data.data[5].attributes.name;
+    }; 
+    
+    //call function
+
+    getBreed();
+</script>
+</html>
